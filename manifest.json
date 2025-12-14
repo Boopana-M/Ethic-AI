@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "EthicAI Bias Detector",
+  "version": "1.0",
+  "description": "Detect AI bias and verify accuracy on AI chat platforms",
+
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://bard.google.com/*",
+        "https://chatgpt.com/*",
+        "https://*.perplexity.ai/*",
+        "https://*.deepseek.com/*",
+        "https://chat.deepseek.com/*",
+        "https://www.bbc.com/*",
+        "https://www.bbc.co.uk/*",
+        "https://bbc.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "EthicAI Bias Detector"
+  }
+}

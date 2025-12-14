@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            width: 350px;
+            padding: 16px;
+            font-family: Arial, sans-serif;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 16px;
+            color: #4CAF50;
+        }
+        .status {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 12px;
+        }
+        .analyze-btn {
+            width: 100%;
+            padding: 12px;
+            background: #3B82F6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+        .analyze-btn:hover {
+            background: #2563EB;
+        }
+        .analyze-btn:disabled {
+            background: #9CA3AF;
+            cursor: not-allowed;
+        }
+        .results {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #F3F4F6;
+        }
+        .bias-score {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            margin: 8px 0;
+        }
+        .accuracy-high { color: #10B981; }
+        .accuracy-medium { color: #F59E0B; }
+        .accuracy-low { color: #EF4444; }
+        .crisis-alert {
+            background: #EF4444;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .loading {
+            text-align: center;
+            color: #6B7280;
+        }
+        .suggestion-item {
+            background: white;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 4px;
+            border-left: 4px solid #4CAF50;
+        }
+        .bias-details {
+            margin-top: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 4px;
+        }
+        .detail-item {
+            margin: 5px 0;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2 style="margin: 0; color: #4CAF50;">🔍 EthicAI Bias Detector</h2>
+        <p style="margin: 5px 0; color: #666; font-size: 14px;">AI Accuracy & Bias Verification</p>
+    </div>
+
+    <div class="status">
+        <div>Status: <span id="status" style="color: #4CAF50; font-weight: bold;">Active</span></div>
+        <div>Website: <span id="website">All sites</span></div>
+    </div>
+
+    <button id="analyzeBtn" class="analyze-btn">🔍 Analyze Current Page</button>
+    <button id="scanBtn" class="analyze-btn" style="background: #4CAF50;">📊 Scan for AI Content</button>
+    
+    <div id="loading" class="loading" style="display: none;">
+        🔍 Analyzing AI content...
+    </div>
+
+    <div id="results" class="results" style="display: none;">
+        <div id="crisisAlert" class="crisis-alert" style="display: none;">
+            🚨 CRISIS DETECTED - Seek immediate help
+        </div>
+        
+        <div style="text-align: center; font-weight: bold; margin-bottom: 10px;">AI Accuracy Score:</div>
+        <div id="biasScore" class="bias-score">0%</div>
+        
+        <div class="bias-details">
+            <div class="detail-item"><strong>Bias Level:</strong> <span id="biasLevel">-</span></div>
+            <div class="detail-item"><strong>Bias Types:</strong> <span id="biasTypes">-</span></div>
+            <div class="detail-item"><strong>Confidence:</strong> <span id="confidenceScore">-</span></div>
+        </div>
+        
+        <div style="margin-top: 15px;">
+            <strong>Recommendations:</strong>
+            <div id="suggestions"></div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
